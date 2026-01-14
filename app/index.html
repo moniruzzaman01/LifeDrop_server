@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>LIFE_DROP</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <!-- Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: { extend: { fontFamily: { sans: ["Inter", "sans-serif"] } } },
+      };
+    </script>
+  </head>
+  <body class="bg-slate-950 text-slate-200 font-sans overflow-hidden">
+    <!-- Layout -->
+    <div class="flex h-screen w-screen">
+      <!-- LEFT PANEL -->
+      <aside
+        class="w-1/2 border-r border-slate-800 p-10 overflow-y-auto space-y-6"
+      >
+        <h1 class="text-3xl font-bold flex items-center gap-3">
+          <i class="fa-solid fa-droplet text-red-500"></i> LIFE_DROP - Blood
+          Donation Application
+        </h1>
+        <!-- Objective -->
+        <section class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+          <h2 class="text-xl font-semibold flex items-center gap-2 mb-3">
+            <i class="fa-solid fa-bullseye text-sky-400"></i> Objective
+          </h2>
+          <p class="text-slate-300">
+            A user-friendly platform that connects blood donors with recipients,
+            ensuring a smooth and efficient donation process.
+          </p>
+          <p class="text-slate-400 mt-2">
+            Built with MERN stack, featuring role-based access, donor
+            management, and donation workflows.
+          </p>
+        </section>
+        <!-- Roles -->
+        <section class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+          <h2 class="text-xl font-semibold flex items-center gap-2 mb-3">
+            <i class="fa-solid fa-users text-emerald-400"></i> User Roles
+          </h2>
+          <ul class="space-y-2 text-slate-300">
+            <li>
+              <strong>Admin 🌐</strong> – Full system control and management
+            </li>
+            <li>
+              <strong>Donor 🩸</strong> – Create & manage donation requests
+            </li>
+            <li><strong>Volunteer 🤝</strong> – Manage donation workflows</li>
+          </ul>
+        </section>
+        <!-- Auth -->
+        <section class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+          <h2 class="text-xl font-semibold flex items-center gap-2 mb-3">
+            <i class="fa-solid fa-user-check text-purple-400"></i>
+            Authentication
+          </h2>
+          <p class="text-slate-300">
+            Email-based registration and login system. New users default to
+            <strong>Donor</strong> role.
+          </p>
+          <p class="text-slate-400 mt-2">
+            Includes avatar upload, blood group selection, district & upazila.
+          </p>
+        </section>
+      </aside>
+      <!-- RIGHT PANEL -->
+      <main class="w-1/2 p-10 overflow-y-auto space-y-6">
+        <h1 class="text-3xl font-bold flex items-center gap-3">
+          <i class="fa-solid fa-code text-sky-400"></i> API Resources
+        </h1>
+        <p class="text-slate-400">
+          REST API endpoints inspired by JSONPlaceholder. Suitable for frontend
+          testing and integration.
+        </p>
+        <!-- API Card -->
+        <section class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+          <h2 class="text-xl font-semibold flex items-center gap-2 mb-4">
+            <i class="fa-solid fa-plug text-indigo-400"></i> Posts Resource
+          </h2>
+          <section
+            class="flex flex-col gap-2 h-[60vh] overflow-y-auto [&::-webkit-scrollbar]:hidden"
+          >
+            <!-- USERS API -->
+            <section
+              class="bg-slate-800 border border-slate-800 rounded-xl p-6 space-y-4"
+            >
+              <h2 class="text-xl font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-user text-sky-400"></i> Users API
+              </h2>
+              <div class="space-y-2">
+                <!-- GET users -->
+                <div class="api-row">
+                  <span class="method get">GET</span> <code>/users</code>
+                </div>
+                <div class="api-row">
+                  <span class="method get">GET</span> <code>/users/:id</code>
+                </div>
+                <!-- POST user -->
+                <div class="api-row">
+                  <span class="method post">POST</span> <code>/users</code>
+                </div>
+                <!-- UPDATE user -->
+                <div class="api-row">
+                  <span class="method put">PUT</span> <code>/users/:id</code>
+                </div>
+                <div class="api-row">
+                  <span class="method delete">DELETE</span>
+                  <code>/users/:id</code>
+                </div>
+              </div>
+            </section>
+          </section>
+          <p class="text-sm text-slate-400 mt-4">Scroll down to get info...</p>
+        </section>
+      </main>
+    </div>
+    <!-- Utility styles via Tailwind -->
+    <style>
+      .api {
+        @apply flex items-center gap-4 p-3 border border-slate-800 rounded-lg bg-slate-950 hover:bg-slate-900 transition;
+      }
+      .post span {
+        @apply bg-emerald-500/10 text-emerald-400;
+      }
+      .put span {
+        @apply bg-amber-500/10 text-amber-400;
+      }
+      .patch span {
+        @apply bg-purple-500/10 text-purple-400;
+      }
+      .delete span {
+        @apply bg-red-500/10 text-red-400;
+      }
+    </style>
+  </body>
+</html>
