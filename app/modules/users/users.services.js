@@ -2,10 +2,18 @@
 
 import User from "./users.model.js";
 
+export const createAUserToDB = async (userInfo) => {
+  try {
+    return await User.create(userInfo);
+  } catch (error) {
+    throw new Error(error);
+  }
+};
+
 export const getAllUsersFromDB = async () => {
   try {
     return await User.find({}).lean();
   } catch (error) {
-    throw new Error("User Service/" + error);
+    throw new Error(error);
   }
 };

@@ -50,6 +50,16 @@ const userSchema = new mongoose.Schema(
       type: Date,
       required: true,
     },
+    role: {
+      type: String,
+      enum: ["donor", "volunteer", "admin"],
+      default: "donor",
+    },
+    status: {
+      type: String,
+      enum: ["active", "blocked"],
+      default: "active",
+    },
   },
   {
     timestamps: true,

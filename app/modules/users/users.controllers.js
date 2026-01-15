@@ -1,15 +1,43 @@
-import { getAllUsersFromDB } from "./users.services.js";
+import { createAUserToDB, getAllUsersFromDB } from "./users.services.js";
+import { validateUser } from "./users.validation.js";
+import { StatusCodes } from "http-status-codes";
+
+const createAUser = async (req, res) => {
+  try {
+    const userInfo = req.body;
+    const validation = validateUser.safeParse(userInfo);
+    if (!validation.success) {
+      return res.status(StatusCodes.UNPROCESSABLE_ENTITY).json({
+        success: false,
+        error: "User validation failed!!!",
+      });
+    }
+
+    const result = await createAUserToDB(userInfo);
+    res.status(StatusCodes.CREATED).json({
+      success: true,
+      message: "User created successfully!!!",
+      data: result,
+    });
+  } catch (error) {
+    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: "Something went wrong while creating an user!!!",
+      error: error.message,
+    });
+  }
+};
 
 const getAllUsers = async (_req, res) => {
   try {
     const result = await getAllUsersFromDB();
-    res.status(200).json({
+    res.status(StatusCodes.OK).json({
       success: true,
       message: "All users fetched successfully!!!",
       data: result,
     });
   } catch (error) {
-    res.status(500).json({
+    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       success: false,
       message: "Something went wrong while fetching all users!!!",
       error: error.message,
@@ -17,4 +45,4 @@ const getAllUsers = async (_req, res) => {
   }
 };
 
-export default { getAllUsers };
+export default { createAUser, getAllUsers };
