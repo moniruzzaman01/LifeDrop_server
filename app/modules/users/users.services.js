@@ -9,10 +9,16 @@ export const createAUserToDB = async (userInfo) => {
     throw new Error(error);
   }
 };
-
-export const getAllUsersFromDB = async () => {
+export const getAllUsersFromDB = async (searchParams) => {
   try {
-    return await User.find({}).lean();
+    return await User.find(searchParams).lean();
+  } catch (error) {
+    throw new Error(error);
+  }
+};
+export const getAUserFromDB = async (email) => {
+  try {
+    return await User.findOne({ email });
   } catch (error) {
     throw new Error(error);
   }

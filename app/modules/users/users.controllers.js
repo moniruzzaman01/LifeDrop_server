@@ -1,4 +1,8 @@
-import { createAUserToDB, getAllUsersFromDB } from "./users.services.js";
+import {
+  createAUserToDB,
+  getAllUsersFromDB,
+  getAUserFromDB,
+} from "./users.services.js";
 import { validateUser } from "./users.validation.js";
 import { StatusCodes } from "http-status-codes";
 
@@ -27,10 +31,27 @@ const createAUser = async (req, res) => {
     });
   }
 };
-
-const getAllUsers = async (_req, res) => {
+const getAllUsers = async (req, res) => {
   try {
-    const result = await getAllUsersFromDB();
+    const searchParams = req.query;
+    const result = await getAllUsersFromDB(searchParams);
+    res.status(StatusCodes.OK).json({
+      success: true,
+      message: "All users fetched successfully!!!",
+      data: result,
+    });
+  } catch (error) {
+    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: "Something went wrong while fetching all users!!!",
+      error: error.message,
+    });
+  }
+};
+const getAUser = async (req, res) => {
+  try {
+    const { email } = req.params || {};
+    const result = await getAUserFromDB(email);
     res.status(StatusCodes.OK).json({
       success: true,
       message: "All users fetched successfully!!!",
@@ -45,4 +66,4 @@ const getAllUsers = async (_req, res) => {
   }
 };
 
-export default { createAUser, getAllUsers };
+export default { createAUser, getAllUsers, getAUser };
