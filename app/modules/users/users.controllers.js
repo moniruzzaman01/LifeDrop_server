@@ -52,15 +52,21 @@ const getAUser = async (req, res) => {
   try {
     const { email } = req.params || {};
     const result = await getAUserFromDB(email);
+    if (!result) {
+      return res.status(StatusCodes.NOT_FOUND).json({
+        success: true,
+        message: "User not found!!!",
+      });
+    }
     res.status(StatusCodes.OK).json({
       success: true,
-      message: "All users fetched successfully!!!",
+      message: "User fetched successfully!!!",
       data: result,
     });
   } catch (error) {
     res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       success: false,
-      message: "Something went wrong while fetching all users!!!",
+      message: "Something went wrong while fetching user!!!",
       error: error.message,
     });
   }

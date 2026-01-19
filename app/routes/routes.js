@@ -1,6 +1,7 @@
 import express from "express";
 import userRouter from "../modules/users/users.routes.js";
 import drRouter from "../modules/donationRequests/dr.routes.js";
+import authRouter from "../modules/auth/auth.routes.js";
 
 const router = express.Router();
 
@@ -12,5 +13,7 @@ router.get("/", (_req, res) => {
 router.use("/users", userRouter);
 // Donation Request routes
 router.use("/dr", drRouter);
+// login routes
+router.use("/auth", authRouter);
 
 export default router;
