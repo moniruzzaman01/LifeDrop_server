@@ -1,9 +1,9 @@
 import { StatusCodes } from "http-status-codes";
-import { loginUser } from "./auth.services.js";
+import { generateToken, getUserRoleFromDB } from "./auth.services.js";
 
-const login = async (req, res) => {
+const getToken = async (req, res) => {
   try {
-    const result = await loginUser(req.body);
+    const result = await generateToken(req.body);
     if (result) {
       res.status(StatusCodes.OK).json({
         success: true,
@@ -24,7 +24,25 @@ const login = async (req, res) => {
     });
   }
 };
+const getUserRole = async (req, res) => {
+  try {
+    const { email } = req.body;
+    const result = await getUserRoleFromDB(email);
+    res.status(200).json({
+      success: true,
+      message: "Roles fetched successfully",
+      data: result ? { role: result.role } : {},
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Something went wrong!!!",
+      error: error.message,
+    });
+  }
+};
 
 export default {
-  login,
+  getToken,
+  getUserRole,
 };
