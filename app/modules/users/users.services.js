@@ -23,3 +23,10 @@ export const getAUserFromDB = async (email) => {
     throw new Error(error);
   }
 };
+export const updateAnUserFromDB = async (userId, userInfo) => {
+  try {
+    return await User.findByIdAndUpdate(userId, userInfo);
+  } catch (error) {
+    throw new Error(error);
+  }
+};

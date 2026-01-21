@@ -2,6 +2,7 @@ import {
   createAUserToDB,
   getAllUsersFromDB,
   getAUserFromDB,
+  updateAnUserFromDB,
 } from "./users.services.js";
 import { validateUser } from "./users.validation.js";
 import { StatusCodes } from "http-status-codes";
@@ -71,5 +72,31 @@ const getAUser = async (req, res) => {
     });
   }
 };
+const updateAnUser = async (req, res) => {
+  try {
+    const body = req.body;
+    const { userId } = req.params || {};
+    const userInfo = {
+      name: body.name,
+      division: body.division,
+      district: body.district,
+      upazila: body.upazila,
+      phone: body.phone,
+    };
 
-export default { createAUser, getAllUsers, getAUser };
+    const result = updateAnUserFromDB(userId, userInfo);
+    res.status(200).json({
+      success: true,
+      message: "User's Info updated successfully!!!",
+      data: result,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Something went wrong while updating user's info!!!",
+      error: error.message,
+    });
+  }
+};
+
+export default { createAUser, getAllUsers, getAUser, updateAnUser };
