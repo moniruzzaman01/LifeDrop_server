@@ -102,24 +102,18 @@
                 <i class="fa-solid fa-user text-sky-400"></i> Users API
               </h2>
               <div class="space-y-2">
-                <!-- GET users -->
-                <div class="api-row">
-                  <span class="method get">GET</span> <code>/users</code>
+                <div class="api-row flex justify-between">
+                  <div>
+                    <span class="method get">GET</span> <code>/users/all</code>
+                  </div>
+                  <span class="w-1/2">- Get all users</span>
                 </div>
-                <div class="api-row">
-                  <span class="method get">GET</span> <code>/users/:id</code>
-                </div>
-                <!-- POST user -->
-                <div class="api-row">
-                  <span class="method post">POST</span> <code>/users</code>
-                </div>
-                <!-- UPDATE user -->
-                <div class="api-row">
-                  <span class="method put">PUT</span> <code>/users/:id</code>
-                </div>
-                <div class="api-row">
-                  <span class="method delete">DELETE</span>
-                  <code>/users/:id</code>
+                <div class="api-row flex justify-between">
+                  <div>
+                    <span class="method post">POST</span>
+                    <code>/users/create</code>
+                  </div>
+                  <span class="w-1/2">- create a user</span>
                 </div>
               </div>
             </section>
